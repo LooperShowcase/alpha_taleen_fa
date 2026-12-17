@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sketching — Studio &amp; Drawing Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quattrocento:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <main id="about">
+        <article class="card narrow-card">
+          <h1>Sketching</h1>
+          <hr />
+          <p>
+            A sketch (ultimately from Greek σχέδιος – schedios, "done extempore
+            "[1][2][3]) is a rapidly executed freehand drawing that is not usually
+            intended as a finished work.[4] A sketch may serve a number of purposes:
+            it might record something that the artist sees, it might record or
+            develop an idea for later use or it might be used as a quick way of
+            graphically demonstrating an image, idea or principle. Sketching is the
+            most inexpensive art medium.<br />
+            [5] Sketches can be made in any drawing medium. The term is most often
+            applied to graphic work executed in a dry medium such as silverpoint,
+            graphite, pencil, charcoal or pastel. It may also apply to drawings
+            executed in pen and ink, digital input such as a digital pen, ballpoint
+            pen, marker pen, water colour and oil paint. The latter two are
+            generally referred to as "water colour sketches" and "oil sketches". A
+            sculptor might model three-dimensional sketches in clay, plasticine or
+            wax.
+          </p>
+
+          <div class="sketch-showcase">
+            <img
+              src="https://th.bing.com/th/id/R.76b189f6733201a8171ba8ec69e84e5d?rik=qgwsSX9Vrlrz4g&pid=ImgRaw&r=0"
+              alt="Example sketch illustration"
+            />
+            <a
+              class="wiki-link"
+              href="https://en.wikipedia.org/wiki/Sketch_(drawing)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              More information about sketching
+            </a>
+          </div>
+        </article>
+
+        <section class="board-card">
+          <div class="board-inner">
+            <div class="board-header">
+              <div>
+                <h2>HTML Drawing Board</h2>
+                <p class="board-subtitle">A drawing board for fun :D</p>
+              </div>
+              <span class="canvas-badge">Full Width Canvas</span>
+            </div>
+
+            <div class="board-area">
+              <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+                <div class="tool-group">
+                  <button type="button" id="brushBtn" class="tool-btn active" data-tool="brush">
+                    Brush
+                  </button>
+                  <button type="button" id="eraserBtn" class="tool-btn" data-tool="eraser">
+                    Eraser
+                  </button>
+                  <button type="button" id="bucketBtn" class="tool-btn" data-tool="bucket">
+                    Fill Bucket
+                  </button>
+                  <button type="button" id="lineBtn" class="tool-btn" data-tool="line">
+                    Line
+                  </button>
+                  <button type="button" id="rectBtn" class="tool-btn" data-tool="rect">
+                    Rectangle
+                  </button>
+                  <button type="button" id="circleBtn" class="tool-btn" data-tool="circle">
+                    Circle
+                  </button>
+                  <button type="button" id="pickerBtn" class="tool-btn" data-tool="picker">
+                    Eyedropper
+                  </button>
+                </div>
+
+                <div class="tool-group">
+                  <label class="color-label">
+                    Color:
+                    <input type="color" id="colorPicker" value="#000000" />
+                  </label>
+                  <div class="swatches" aria-label="Quick color swatches">
+                    <button
+                      type="button"
+                      class="swatch active"
+                      data-color="#000000"
+                      style="background-color: #000000"
+                      title="Charcoal Black"
+                      aria-label="Charcoal Black"
+                    ></button>
+                    <button
+                      type="button"
+                      class="swatch"
+                      data-color="#f14000"
+                      style="background-color: #f14000"
+                      title="Fiery Orange"
+                      aria-label="Fiery Orange"
+                    ></button>
+                    <button
+                      type="button"
+                      class="swatch"
+                      data-color="#e63946"
+                      style="background-color: #e63946"
+                      title="Crimson"
+                      aria-label="Crimson"
+                    ></button>
+                    <button
+                      type="button"
+                      class="swatch"
+                      data-color="#1d3557"
+                      style="background-color: #1d3557"
+                      title="Indigo"
+                      aria-label="Indigo"
+                    ></button>
+                    <button
+                      type="button"
+                      class="swatch"
+                      data-color="#2a9d8f"
+                      style="background-color: #2a9d8f"
+                      title="Teal"
+                      aria-label="Teal"
+                    ></button>
+                  </div>
+                </div>
+
+                <div class="tool-group">
+                  <label class="size-label">
+                    Size:
+                    <input type="range" id="brushSize" min="1" max="50" value="5" />
+                    <span id="sizeValue" class="size-readout">5px</span>
+                  </label>
+                </div>
+
+                <div class="tool-group">
+                  <button type="button" id="undoBtn" class="secondary-btn">
+                    Undo
+                  </button>
+                  <button type="button" id="redoBtn" class="secondary-btn">
+                    Redo
+                  </button>
+                  <button type="button" id="saveBtn" class="save-btn">
+                    Save PNG
+                  </button>
+                  <button type="button" id="clearBtn" class="danger-btn">
+                    Clear Board
+                  </button>
+                </div>
+              </div>
+
+              <div class="canvas-mat">
+                <canvas id="drawingBoard" width="1000" height="1000"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" class="card narrow-card">
+          <h3>Join the Sketching Club</h3>
+          <form class="signup-form">
+            <div class="field">
+              <label for="firstName">First Name</label>
+              <input id="firstName" type="text" placeholder="Jane" />
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last Name</label>
+              <input id="lastName" type="text" placeholder="Doe" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="jane@example.com" />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" type="password" placeholder="Password" />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">Create Account</button>
+              <a class="store-link" href="store.html">Go to Store</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('drawingBoard');
+      const ctx = canvas.getContext('2d');
+      const colorPicker = document.getElementById('colorPicker');
+      const brushSize = document.getElementById('brushSize');
+      const sizeValue = document.getElementById('sizeValue');
+      const toolButtons = document.querySelectorAll('.tool-btn');
+      const undoBtn = document.getElementById('undoBtn');
+      const redoBtn = document.getElementById('redoBtn');
+      const saveBtn = document.getElementById('saveBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const swatches = document.querySelectorAll('.swatch');
+
+      let isDrawing = false;
+      let tool = 'brush'; // 'brush' | 'eraser' | 'bucket' | 'line' | 'rect' | 'circle' | 'picker'
+      let startX = 0;
+      let startY = 0;
+      let snapshotBeforeShape = null;
+
+      const history = [];
+      let historyIndex = -1;
+      const MAX_HISTORY = 25;
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      function fillWhiteBackground() {
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      }
+
+      function saveSnapshot() {
+        // Discard any redo states after current index
+        if (historyIndex < history.length - 1) {
+          history.splice(historyIndex + 1);
+        }
+        if (history.length >= MAX_HISTORY) {
+          history.shift();
+          historyIndex--;
+        }
+        history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        historyIndex = history.length - 1;
+      }
+
+      function undo() {
+        if (historyIndex <= 0) return;
+        historyIndex--;
+        ctx.putImageData(history[historyIndex], 0, 0);
+      }
+
+      function redo() {
+        if (historyIndex >= history.length - 1) return;
+        historyIndex++;
+        ctx.putImageData(history[historyIndex], 0, 0);
+      }
+
+      function setTool(nextTool) {
+        tool = nextTool;
+        toolButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tool === tool);
+        });
+        canvas.style.cursor = tool === 'picker' ? 'copy' : 'crosshair';
+      }
+
+      function syncSwatches(selectedColor) {
+        swatches.forEach((swatch) => {
+          const isMatch =
+            swatch.dataset.color.toLowerCase() === selectedColor.toLowerCase();
+          swatch.classList.toggle('active', isMatch);
+        });
+      }
+
+      function hexToRgba(hex) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        return {
+          r: (num >> 16) & 255,
+          g: (num >> 8) & 255,
+          b: num & 255,
+          a: 255,
+        };
+      }
+
+      function rgbToHex(r, g, b) {
+        return (
+          '#' +
+          [r, g, b]
+            .map((v) => v.toString(16).padStart(2, '0'))
+            .join('')
+        );
+      }
+
+      function floodFill(startX, startY, fillColorHex) {
+        const width = canvas.width;
+        const height = canvas.height;
+        const startPx = Math.floor(startX);
+        const startPy = Math.floor(startY);
+
+        if (startPx < 0 || startPx >= width || startPy < 0 || startPy >= height) {
+          return;
+        }
+
+        const imageData = ctx.getImageData(0, 0, width, height);
+        const data = imageData.data;
+
+        const startIndex = (startPy * width + startPx) * 4;
+        const targetR = data[startIndex];
+        const targetG = data[startIndex + 1];
+        const targetB = data[startIndex + 2];
+        const targetA = data[startIndex + 3];
+
+        const fill = hexToRgba(fillColorHex);
+
+        if (
+          targetR === fill.r &&
+          targetG === fill.g &&
+          targetB === fill.b &&
+          targetA === fill.a
+        ) {
+          return;
+        }
+
+        const tolerance = 32;
+        const visited = new Uint8Array(width * height);
+        const stack = [startPx, startPy];
+
+        function matchesTarget(idx) {
+          return (
+            Math.abs(data[idx] - targetR) <= tolerance &&
+            Math.abs(data[idx + 1] - targetG) <= tolerance &&
+            Math.abs(data[idx + 2] - targetB) <= tolerance &&
+            Math.abs(data[idx + 3] - targetA) <= tolerance
+          );
+        }
+
+        function setPixel(idx) {
+          data[idx] = fill.r;
+          data[idx + 1] = fill.g;
+          data[idx + 2] = fill.b;
+          data[idx + 3] = fill.a;
+        }
+
+        while (stack.length > 0) {
+          const y = stack.pop();
+          const x = stack.pop();
+          const pos = y * width + x;
+
+          if (visited[pos]) continue;
+          visited[pos] = 1;
+
+          const idx = pos * 4;
+          if (!matchesTarget(idx)) continue;
+
+          setPixel(idx);
+
+          if (x > 0 && !visited[pos - 1]) stack.push(x - 1, y);
+          if (x < width - 1 && !visited[pos + 1]) stack.push(x + 1, y);
+          if (y > 0 && !visited[pos - width]) stack.push(x, y - 1);
+          if (y < height - 1 && !visited[pos + width]) stack.push(x, y + 1);
+        }
+
+        ctx.putImageData(imageData, 0, 0);
+        saveSnapshot();
+      }
+
+      function pickColorAt(x, y) {
+        const px = Math.min(Math.max(Math.floor(x), 0), canvas.width - 1);
+        const py = Math.min(Math.max(Math.floor(y), 0), canvas.height - 1);
+        const pixel = ctx.getImageData(px, py, 1, 1).data;
+        const hex = rgbToHex(pixel[0], pixel[1], pixel[2]);
+        colorPicker.value = hex;
+        syncSwatches(hex);
+        setTool('brush');
+      }
+
+      function drawShapePreview(currentX, currentY) {
+        ctx.putImageData(snapshotBeforeShape, 0, 0);
+        ctx.strokeStyle = colorPicker.value;
+        ctx.lineWidth = Number(brushSize.value);
+        ctx.beginPath();
+
+        if (tool === 'line') {
+          ctx.moveTo(startX, startY);
+          ctx.lineTo(currentX, currentY);
+          ctx.stroke();
+        } else if (tool === 'rect') {
+          ctx.strokeRect(
+            startX,
+            startY,
+            currentX - startX,
+            currentY - startY
+          );
+        } else if (tool === 'circle') {
+          const rx = Math.abs(currentX - startX) / 2;
+          const ry = Math.abs(currentY - startY) / 2;
+          const cx = Math.min(startX, currentX) + rx;
+          const cy = Math.min(startY, currentY) + ry;
+          ctx.ellipse(cx, cy, Math.max(rx, 1), Math.max(ry, 1), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Initialize white canvas and baseline history state
+      fillWhiteBackground();
+      saveSnapshot();
+
+      toolButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setTool(btn.dataset.tool));
+      });
+
+      colorPicker.addEventListener('input', () => {
+        if (tool === 'eraser' || tool === 'picker') {
+          setTool('brush');
+        }
+        syncSwatches(colorPicker.value);
+      });
+
+      swatches.forEach((swatch) => {
+        swatch.addEventListener('click', () => {
+          const color = swatch.dataset.color;
+          colorPicker.value = color;
+          if (tool === 'eraser' || tool === 'picker') {
+            setTool('brush');
+          }
+          syncSwatches(color);
+        });
+      });
+
+      brushSize.addEventListener('input', () => {
+        sizeValue.textContent = `${brushSize.value}px`;
+      });
+
+      undoBtn.addEventListener('click', undo);
+      redoBtn.addEventListener('click', redo);
+
+      document.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        if ((e.ctrlKey || e.metaKey) && key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undo();
+        } else if (
+          ((e.ctrlKey || e.metaKey) && key === 'y') ||
+          ((e.ctrlKey || e.metaKey) && e.shiftKey && key === 'z')
+        ) {
+          e.preventDefault();
+          redo();
+        }
+      });
+
+      saveBtn.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.download = 'my-sketch.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        fillWhiteBackground();
+        saveSnapshot();
+      });
+
+      function getCoordinates(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY,
+        };
+      }
+
+      function startDrawing(e) {
+        const { x, y } = getCoordinates(e);
+
+        if (tool === 'bucket') {
+          floodFill(x, y, colorPicker.value);
+          return;
+        }
+
+        if (tool === 'picker') {
+          pickColorAt(x, y);
+          return;
+        }
+
+        isDrawing = true;
+        startX = x;
+        startY = y;
+
+        if (tool === 'line' || tool === 'rect' || tool === 'circle') {
+          snapshotBeforeShape = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          return;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+      }
+
+      function draw(e) {
+        if (!isDrawing) return;
+        const { x, y } = getCoordinates(e);
+
+        if (tool === 'line' || tool === 'rect' || tool === 'circle') {
+          drawShapePreview(x, y);
+          return;
+        }
+
+        ctx.strokeStyle = tool === 'eraser' ? '#ffffff' : colorPicker.value;
+        ctx.lineWidth = Number(brushSize.value);
+
+        ctx.lineTo(x, y);
+        ctx.stroke();
+      }
+
+      function stopDrawing() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        snapshotBeforeShape = null;
+        ctx.closePath();
+        saveSnapshot();
+      }
+
+      canvas.addEventListener('mousedown', startDrawing);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', stopDrawing);
+      canvas.addEventListener('mouseout', stopDrawing);
+
+      canvas.addEventListener('touchstart', startDrawing, { passive: true });
+      canvas.addEventListener('touchmove', draw, { passive: true });
+      canvas.addEventListener('touchend', stopDrawing);
+    </script>
+  </body>
+</html>

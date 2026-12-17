@@ -1,0 +1,208 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Quattrocento", Georgia, serif;
+  background: radial-gradient(circle at top, #ff5e1a 0%, #f14000 55%, #b82b00 100%);
+  color: #fff8f0;
+  margin: 0;
+  padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 24px) 84px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.page-wrapper {
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+/* Navigation */
+nav {
+  background: rgba(34, 12, 4, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 196, 107, 0.35);
+  border-radius: 999px;
+  padding: 10px 18px;
+  margin-bottom: clamp(20px, 4vw, 36px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+nav a {
+  color: #ffe29a;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: inline-block;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+  background-color: rgb(255, 168, 6);
+  color: #240c04;
+  transform: translateY(-1px);
+}
+
+/* Cards & Typography */
+.card {
+  background: rgba(38, 13, 4, 0.8);
+  border: 1px solid rgba(255, 180, 80, 0.32);
+  border-radius: 20px;
+  padding: clamp(18px, 4vw, 32px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+
+.store-header {
+  margin-bottom: clamp(20px, 4vw, 32px);
+}
+
+h1 {
+  color: rgb(255, 168, 6);
+  font-size: clamp(1.85rem, 5vw, 3.1rem);
+  margin: 0 auto 10px;
+  letter-spacing: 0.8px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+hr {
+  border: none;
+  height: 2px;
+  max-width: 640px;
+  background: linear-gradient(90deg, rgba(255, 168, 6, 0.1), rgb(255, 168, 6), rgba(255, 168, 6, 0.1));
+  margin: 14px auto 18px;
+}
+
+.store-subtitle {
+  color: #ffe6cc;
+  font-size: clamp(0.98rem, 2.4vw, 1.15rem);
+  line-height: 1.65;
+  margin: 0 auto;
+  max-width: 680px;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(16px, 3vw, 28px);
+  align-items: stretch;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.image-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 178, 36, 0.45);
+  background: rgba(255, 250, 244, 0.06);
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-title {
+  color: #ffe29a;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+.product-price {
+  color: #fff8f0;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  margin: 0;
+}
+
+.buy-btn {
+  width: 100%;
+  max-width: 240px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff5722, #e60000);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(230, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.buy-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(230, 0, 0, 0.4);
+}
+
+.buy-btn:active {
+  transform: translateY(0);
+}
+
+/* Corner Discount Link */
+.corner-discount {
+  position: fixed;
+  right: clamp(12px, 2.5vw, 20px);
+  bottom: clamp(12px, 2.5vw, 20px);
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(34, 12, 4, 0.88);
+  color: #ffe29a;
+  border: 1px solid rgba(255, 196, 107, 0.55);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 1.8vw, 0.92rem);
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.corner-discount:hover {
+  background-color: rgb(255, 168, 6);
+  color: #240c04;
+  transform: translateY(-2px);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 520px) {
+  nav {
+    border-radius: 20px;
+    padding: 10px 12px;
+  }
+
+  nav ul {
+    gap: 6px;
+  }
+
+  nav a {
+    padding: 6px 10px;
+  }
+}
